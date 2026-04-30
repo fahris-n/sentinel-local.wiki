@@ -2,7 +2,7 @@ The proxy package is responsible for building the reverse proxy objects between 
 
 The package contains one file, `reverse_proxy.go`
 
-### reverse_proxy.go
+## reverse_proxy.go
 Contains one function, `NewReverseProxy`
 
 Func signature: `NewReverseProxy(targetRaw string, backendPath string) (*httputil.ReverseProxy, error)`
