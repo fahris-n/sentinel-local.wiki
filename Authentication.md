@@ -15,19 +15,19 @@ The `Claims` struct stores three values:
 ## jwt.go
 Responsible for validating JWT token passed in user request. 
 
+Contains one function, `ValidateJWT`.
+
+Func signature: `ValidateJWT(tokenString string) (*Claims, error)`
+
 1. Grabs the secret key from private `.env`
 2. Parses and verifies the token using `jwt.ParseWithClaims`
 3. Extracts the custom claims from the verified token
 4. Returns the claims if valid, or an error if not
-
-Contains one function, `ValidateJWT`.
-
-Func signature: `ValidateJWT(tokenString string) (*Claims, error)`
 
 - Uses Go's `golang-jwt/jwt/v5` library to call the `jwt.ParseWithClaims` [function](https://pkg.go.dev/github.com/golang-jwt/jwt/v5#Parser.ParseWithClaims).
 
 Func signature: `jwt.ParseWithClaims(tokenString string, claims Claims, keyFunc keyFunc) (*Token, error)`
 
 - This function parses, validates, and verifies the tokenString. Passes `&Claims{}` so the parser uses the custom claims struct rather than the default.
-- `jwt.ParseWithClaims` also takes a custom keyFunc function that returns a byte slice containing the secret key. This function is called internally by `jwt.ParseWithClaims`, where it passes the tokenString to keyFunc
+- `jwt.ParseWithClaims` also takes a custom keyFunc function that returns a byte slice containing the secret key. This function is called internally by `jwt.ParseWithClaims`, where it passes the `*jwt.Token` to keyFunc
 
