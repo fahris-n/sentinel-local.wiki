@@ -1,0 +1,1 @@
+The routing package is currently responsible for building the `RouteEntry` struct. Contains an `httputil.ReverseProxy` object as well as the RequiresAuth and AllowedRoles variable configured for each individual backend in the `config.yaml` file
