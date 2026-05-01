@@ -17,4 +17,4 @@ Responsible for building the `RouteEntry` struct.
 3. These are used to build each `RouteEntry`, which is placed in a `routeMap` in our main application logic mapping the routes path to its corresponding `RouteEntry` struct.
 
 ### Why `RouteEntry` is built
-The [Middleware package](https://github.com/fahris-n/sentinel-local/wiki/Middleware) needs to have access to the backend services' `RequiresAuth` and `AllowedRoles` variables for validation. `RouteEntry` was built as an intermediary struct to expose these variables to the Middleware package.
+The [Middleware package](https://github.com/fahris-n/sentinel-local/wiki/Middleware) needs to have access to the backend services' `RequiresAuth` and `AllowedRoles` variables for validation. `RouteEntry` was built as an intermediary struct to expose these variables for use.
