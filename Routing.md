@@ -1,1 +1,18 @@
-The routing package is currently responsible for building the `RouteEntry` struct. Contains an `httputil.ReverseProxy` object as well as the RequiresAuth and AllowedRoles variable configured for each individual backend in the `config.yaml` file
+The routing package is responsible for building the struct used to store each backend's individual ReverseProxy object, as well as the backend's RequiresAuth and AllowedRoles variables configured in the `config.yaml` file.
+
+The package consists of one file, `route.go`
+
+## route.go
+Responsible for building the `RouteEntry` struct.
+
+`RouteEntry` contains three variables:
+- `Proxy` : the `ReverseProxy` object for a specific backend
+- `RequiresAuth` : the backend's pre-configured `RequiresAuth` bool read from `config.yaml`
+- `AllowedRoles` : the backend's pre-configured `AllowedRoles` slice representing valid user types read from `config.yaml`
+
+### How `RouteEntry` is built
+1. The [Configuration package](https://github.com/fahris-n/sentinel-local/wiki/Configuration) builds the appropriate structs for each defined route in `config.yaml`
+2. For each route in `Config`, the appropriate `ReverseProxy` 
+
+### Why `RouteEntry` is built
+The [Middleware package]() needs to have access to the backend services' `RequiresAuth` and `AllowedRoles` variables for validation. `RouteEntry` was built as an intermediary struct to give the Middleware package these variables.
