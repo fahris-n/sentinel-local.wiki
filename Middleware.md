@@ -26,6 +26,6 @@ Contains one function, `Chain`
 Func signature: `Chain(h http.Handler, m...Middleware) http.Handler`
 1. Takes two inputs. Our beginning handler object, and any number of middleware objects
 2. Iterates through the list of middleware objects in reverse order, and wraps our handler in each middleware object
-  * ex: h = handler, m = [logging, middleware]
-  * After running `chain`, handler looks like this: `logging(middleware(handler))`
+  * ex: h = handler, m = [logging, authMiddleware]
+  * After running `chain`, handler looks like this: `logging(authMiddleware(handler))`
 3. Returns our fully wrapped handler object
