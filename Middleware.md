@@ -29,3 +29,11 @@ Func signature: `Chain(h http.Handler, m...Middleware) http.Handler`
   * ex: h = handler, m = [logging, authMiddleware]
   * After running `chain`, handler looks like this: `logging(authMiddleware(handler))`
 3. Returns our fully wrapped handler object
+
+## logging.go
+Responsible for logging the HTTP method and URL path
+
+Contains one function, `Logging`
+Func signature: `Logging(next http.Handler) http.Handler`
+- Logs the HTTP method and URL path before calling `next.ServeHTTP` as "started: "
+- Logs the HTTP method and URL path after calling `next.ServeHTTP` as "completed: "
