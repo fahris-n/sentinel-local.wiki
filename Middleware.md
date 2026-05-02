@@ -10,3 +10,22 @@ The middleware package is responsible for three things:
 The package consists of three files, `auth-middleware.go`, `chain.go`, and `logging.go`
 
 ## auth-middleware.go
+Responsible for validating user's bearer token and claims.
+
+Contains two functions, `AuthMiddleware` and `contains`
+
+Func signature: `AuthMiddleware(routeMap map[string]*routing.RouteEntry) func(http.Handler) http.Handler`
+
+- This function takes a routeMap as input and returns a function that takes an `http.Handler` as input, this same function also returns a `http.Handler` object.
+
+## chain.go
+Responsible for wrapping our handler with our middleware objects in reverse order.
+
+Contains one function, `Chain`
+
+Func signature: `Chain(h http.Handler, m...Middleware) http.Handler`
+1. Takes two inputs. Our beginning handler object, and any number of middleware objects
+2. Iterates through the list of middleware objects in reverse order, and wraps our handler in each middleware object
+  * ex: h = handler, m = [logging, middleware]
+  * After running `chain`, handler looks like this: `logging(middleware(handler))`
+3. Returns our fully wrapped handler object
