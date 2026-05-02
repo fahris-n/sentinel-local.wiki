@@ -1,5 +1,9 @@
 The middleware package is responsible for three things:
-- Extracting the users Bearer token, calling the appropriate validators, and checking roles
+- Validating the user's request by:
+     * Extracting user's Bearer token
+     * Validating the token using our [authentication](https://github.com/fahris-n/sentinel-local/wiki/Authentication) package
+     * Checking that the user's role matches with the desired request path's `AllowedRoles` field defined in our [configuration](https://github.com/fahris-n/sentinel-local/wiki/Configuration) package
+
 - Chaining together middlewares to be run on our handler
 - Logging the appropriate information in each request
 
