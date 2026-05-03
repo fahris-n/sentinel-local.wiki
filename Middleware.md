@@ -25,6 +25,10 @@ Func signature: `AuthMiddleware(routeMap map[string]*routing.RouteEntry) func(ht
   * Checks for the appropriate role in the user claims
   * Calls `next.ServeHTTP` if all is valid. Returns a HTTP response (401 or 403) if not
 
+
+Func signature: `Claims(roles []string, role string) bool`
+- Simple helper function used inside `AuthMiddleware` to check if user's role is valid for the API's `AllowedRoles` field
+
 ## chain.go
 Responsible for wrapping our handler with our middleware objects in reverse order.
 
