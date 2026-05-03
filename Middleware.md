@@ -41,6 +41,7 @@ Func signature: `Chain(h http.Handler, m...Middleware) http.Handler`
 Responsible for logging the HTTP method and URL path
 
 Contains one function, `Logging`
+
 Func signature: `Logging(next http.Handler) http.Handler`
 - Logs the HTTP method and URL path before calling `next.ServeHTTP` as "started: "
 - Logs the HTTP method and URL path after calling `next.ServeHTTP` as "completed: "
