@@ -16,7 +16,13 @@ Contains two functions, `AuthMiddleware` and `contains`
 
 Func signature: `AuthMiddleware(routeMap map[string]*routing.RouteEntry) func(http.Handler) http.Handler`
 
-- This function takes a routeMap as input and returns a function that takes an `http.Handler` as input, this same function also returns a `http.Handler` object.
+- The initial part of this function (shown in the Func signature above) is ran as soon as it is called in our chaining function in our main application logic as `middleware.AuthMiddleware(routeMap)`. This allows for the immediate usage of the routeMap in the further interior functions inside the `AuthMiddleware` function. This function is ran only once.
+- The second layer of this function `return func(next http.Handler) http.Handler` is ran when the handler object is wrapped in our AuthMiddleware object by `chain.go`. This gets the `next` object, our next `http.Handler` object in the chain. This function is also only ran once.
+- The third layer of this function `return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request)` is ran every time there is a user request. This interior function does multiple things:
+  * Checks if the request path requires authorization. If not, then `next.ServeHTTP` is called instantly
+  * Extracts the user's Bearer token and uses the [authentication](https://github.com/fahris-n/sentinel-local/wiki/Authentication#jwtgo) package to validate
+  * Checks for the appropriate role in the user claims
+  * Calls `next.ServeHTTP` if all is valid. Returns a HTTP response (401 or 403) if not
 
 ## chain.go
 Responsible for wrapping our handler with our middleware objects in reverse order.
