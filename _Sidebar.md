@@ -7,3 +7,4 @@
 - [[Middleware]]
 - [[Authentication]]
 - [[Proxy]]
+- [[RateLimit]]
