@@ -1,4 +1,4 @@
-The routing package is responsible for building the struct used to store each backend's individual ReverseProxy object, as well as the backend's RequiresAuth and AllowedRoles variables configured in the `config.yaml` file.
+The routing package is responsible for building the struct used to store each backend's individual ReverseProxy object, as well as the backend's RequiresAuth, AllowedRoles, MaxTokens, and RefillRate variables configured in the `config.yaml` file.
 
 The package consists of one file, `route.go`
 
