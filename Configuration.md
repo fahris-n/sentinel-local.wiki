@@ -1,9 +1,9 @@
-The configuration package is responsible for two things:
-- Reading of the `config.yaml` file
-- Defining the `RouteConfig` and `Config` structs that represent the YAML data in Go, which are then used by `main` to build the route map and reverse proxies
+The configuration package is responsible for:
+- Defining the appropriate configuration structs
+- Loading the `config.yaml` file into the structs
+- Validating the `config.yaml` file for any potential errors
 
 The package consists of one file `config.go`
-
 
 ## config.go
 The `RouteConfig` struct is responsible for storing data read from the YAML file.
@@ -11,5 +11,9 @@ The API path, backend address, backend API path, requires auth, allowed roles, m
 
 The `Config` struct contains one thing, a slice of RouteConfig structs.
 
-The `LoadConfig(path string) (Config, error)` function attempts to open and parse the yaml file. If the file cannot be opened or the file cannot be parsed then the function returns an error. On success, the function returns the appropriately built `Config` struct.
+Func: `LoadConfig(path string) (Config, error)`
+- Attempts to open and parse the yaml file. If the file cannot be opened or the file cannot be parsed then the function returns an error. On success, the function returns the appropriately built `Config` struct.
 
+Func: `ValidateConfig(cfg Config) error`
+- Parses the config object returned from the `LoadConfig` function above and attempts to find any possible issues or misconfigurations, ex: (typo's, missing values, etc). 
+- Returns `nil` if no issues or found or an error if not.  
