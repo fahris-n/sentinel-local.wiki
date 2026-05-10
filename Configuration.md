@@ -7,7 +7,7 @@ The package consists of one file `config.go`
 
 ## config.go
 The `RouteConfig` struct is responsible for storing data read from the YAML file.
-The API path, backend address, backend API path, requires auth, and allowed roles fields are all populated here.
+The API path, backend address, backend API path, requires auth, allowed roles, max tokens, and refill rate fields are all populated here.
 
 The `Config` struct contains one thing, a slice of RouteConfig structs.
 
