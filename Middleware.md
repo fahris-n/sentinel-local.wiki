@@ -1,14 +1,33 @@
-The middleware package is responsible for three things:
-- Validating the user's request by:
-     * First checking if the backend service requires authorization
-     * Extracting user's Bearer token
-     * Validating the token using our [authentication](https://github.com/fahris-n/sentinel-local/wiki/Authentication) package
-     * Checking that the user's role matches with the desired request path's `AllowedRoles` field defined in our [configuration](https://github.com/fahris-n/sentinel-local/wiki/Configuration) package
-
+The middleware package is responsible for:
 - Chaining together middlewares to be run on our handler
 - Logging the appropriate information in each request
+- Running the `auth-middleware` for JWT validation
+- Running the `rate-middleware` for API rate limiting
 
-The package consists of three files, `auth-middleware.go`, `chain.go`, and `logging.go`
+The package consists of four files `chain.go`, `logging.go`, `auth-middleware.go`, and `rate-middleware.go`
+
+## chain.go
+Responsible for wrapping our handler with our middleware objects in reverse order.
+
+Contains one function, `Chain`
+
+Func signature: `Chain(h http.Handler, m...Middleware) http.Handler`
+1. Takes two inputs. Our beginning handler object, and any number of middleware objects
+2. Iterates through the list of middleware objects in reverse order, and wraps our handler in each middleware object
+    * ex: h = handler, m = [logging, authMiddleware]
+    * After running `chain`, handler looks like this: `logging(authMiddleware(handler))`
+3. Returns our fully wrapped handler object
+
+
+## logging.go
+Responsible for logging the HTTP method and URL path
+
+Contains one function, `Logging`
+
+Func signature: `Logging(next http.Handler) http.Handler`
+- Logs the HTTP method and URL path before calling `next.ServeHTTP` as "started: "
+- Logs the HTTP method and URL path after calling `next.ServeHTTP` as "completed: "
+
 
 ## auth-middleware.go
 Responsible for validating user's bearer token and claims.
@@ -26,26 +45,25 @@ Func signature: `AuthMiddleware(routeMap map[string]*routing.RouteEntry) func(ht
   * Calls `next.ServeHTTP` if all is valid. Returns a HTTP response (401 or 403) if not
 
 
-Func signature: `Claims(roles []string, role string) bool`
+Func signature: `contains(roles []string, role string) bool`
 - Simple helper function used inside `AuthMiddleware` to check if user's role is valid for the API's `AllowedRoles` field
 
-## chain.go
-Responsible for wrapping our handler with our middleware objects in reverse order.
 
-Contains one function, `Chain`
+## rate-middleware.go
+Responsible for enforcing rate limits per IP address.
 
-Func signature: `Chain(h http.Handler, m...Middleware) http.Handler`
-1. Takes two inputs. Our beginning handler object, and any number of middleware objects
-2. Iterates through the list of middleware objects in reverse order, and wraps our handler in each middleware object
-  * ex: h = handler, m = [logging, authMiddleware]
-  * After running `chain`, handler looks like this: `logging(authMiddleware(handler))`
-3. Returns our fully wrapped handler object
+Contains one function, `RateLimitMiddleware`
 
-## logging.go
-Responsible for logging the HTTP method and URL path
+Func signature: `RateLimitMiddleware(limiter *ratelimit.Limiter, routeMap map[string]*routing.RouteEntry) func(http.Handler) http.Handler`
 
-Contains one function, `Logging`
+- This function operates very similar to the above function `AuthMiddleware` and follows the same "nested functions" logic. The first, shown in the func signature above, grabs a Limiter object from the [ratelimit](https://github.com/fahris-n/sentinel-local/wiki/RateLimit) package and a routeMap and is ran immediately in our chaining logic, allowing for the nested functions to have access to these variables. 
+- The second nested function `return func(next http.Handler) http.Handler` grabs the next handler in the chain. This function is also only ran once.
+- The third function `return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request)` is ran every time there is a user request to a particular service. This function is responsible for multiple things:
 
-Func signature: `Logging(next http.Handler) http.Handler`
-- Logs the HTTP method and URL path before calling `next.ServeHTTP` as "started: "
-- Logs the HTTP method and URL path after calling `next.ServeHTTP` as "completed: "
+    * Grabbing the requests route as well as the IP address of the user
+    * Calling the Limiter's `Allow` function. This function is used to decide whether or not the user has the appropriate amount of tokens to burn to make the particular request
+    * Calls `http.ServeHTTP` if successful, or returns errors if not
+
+Possible Errors:
+- Returns an "Internal Server Error" if the Redis database connection can not be made
+- Returns a "Too Many Requests" error if the `Allow` function returns false, signaling the the user that they did not have sufficient tokens to make that request to that particular service
