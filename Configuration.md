@@ -16,4 +16,4 @@ Func: `LoadConfig(path string) (Config, error)`
 
 Func: `ValidateConfig(cfg Config) error`
 - Parses the config object returned from the `LoadConfig` function above and attempts to find any possible issues or misconfigurations, ex: (typo's, missing values, etc). 
-- Returns `nil` if no issues or found or an error if not.  
+- Returns `nil` if all "checks" pass and an error if not.  
