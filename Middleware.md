@@ -20,13 +20,23 @@ Func signature: `Chain(h http.Handler, m...Middleware) http.Handler`
 
 
 ## logging.go
-Responsible for logging the HTTP method and URL path
+Responsible for logging the HTTP method, URL path, status code, and elapsed time of each request.
 
-Contains one function, `Logging`
+Contains one struct: `StatusRecorder`.
+StatusRecorder is a custom struct that wraps the http.ResponseWriter to capture the status header
+
+Contains two functions, `WriteHeader` and `Logging`
+
+Func signature: `(rec *StatusRecorder) WriteHeader(code int)`
+- Stores the passed code as status 
+- Updates the header with the passed code
 
 Func signature: `Logging(next http.Handler) http.Handler`
-- Logs the HTTP method and URL path before calling `next.ServeHTTP` as "started: "
-- Logs the HTTP method and URL path after calling `next.ServeHTTP` as "completed: "
+- Calculates the elapsed time of the request
+- Logs the request method and URL path as `started: ...`
+- Uses the StatusRecorder to grab the status header (defaults to 200)
+- Serves the HTTP
+- Logs the completed request method, URL path, status, and elapsed time as `completed: ...`
 
 
 ## auth-middleware.go
