@@ -5,10 +5,12 @@ The package consists of one file, `route.go`
 ## route.go
 Responsible for building the `RouteEntry` struct.
 
-`RouteEntry` contains three variables:
+`RouteEntry` contains multiple variables:
 - `Proxy` : the `ReverseProxy` object for a specific backend
 - `RequiresAuth` : the backend's pre-configured `RequiresAuth` bool read from `config.yaml`
 - `AllowedRoles` : the backend's pre-configured `AllowedRoles` slice representing valid user types read from `config.yaml`
+- `MaxTokens` : the backend's pre-configured `MaxTokens` integer read from `config.yaml`
+- `RefillRate` : the backend's pre-configured `RefillRate` integer read from `config.yaml`
 
 ### How `RouteEntry` is built
 1. The [Configuration package](https://github.com/fahris-n/sentinel-local/wiki/Configuration) builds the appropriate structs for each defined route in `config.yaml`
