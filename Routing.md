@@ -14,9 +14,9 @@ Responsible for building the `RouteEntry` struct.
 
 ### How `RouteEntry` is built
 1. The [Configuration package](https://github.com/fahris-n/sentinel-local/wiki/Configuration) builds the appropriate structs for each defined route in `config.yaml`
-2. For each route in `Config`, the appropriate `ReverseProxy` is built, and the `RequiresAuth` and `AllowedRoles` variables are extracted.
+2. For each route in `Config`, the appropriate `ReverseProxy` is built, and the RequiresAuth, AllowedRoles, MaxTokens, and RefillRate variables are extracted.
 
 3. These are used to build each `RouteEntry`, which is placed in a `routeMap` in our main application logic mapping the routes path to its corresponding `RouteEntry` struct.
 
 ### Why `RouteEntry` is built
-The [Middleware package](https://github.com/fahris-n/sentinel-local/wiki/Middleware) needs to have access to the backend services' `RequiresAuth` and `AllowedRoles` variables for validation. `RouteEntry` was built as an intermediary struct to expose these variables for use.
+The [Middleware package](https://github.com/fahris-n/sentinel-local/wiki/Middleware) needs to have access to the backend services' variables such as RequiresAuth, AllowedRoles, etc for validation. `RouteEntry` was built as an intermediary struct to expose these variables for use.
