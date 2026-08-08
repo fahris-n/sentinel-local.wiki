@@ -10,3 +10,5 @@ One job (`build`) on `ubuntu-latest`, running on push and pull request against `
 3. `go build ./...`
 4. `go test ./...`
 5. `docker build -t sentinel-gateway .`
+
+Set `concurrency` option to cancel current commit when a newer commit lands on the same branch.
