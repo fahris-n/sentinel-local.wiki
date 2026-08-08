@@ -8,4 +8,4 @@
 - [[Authentication]]
 - [[Proxy]]
 - [[RateLimit]]
-- [[CI/CD]]
+- [[CI ∕ CD]]
