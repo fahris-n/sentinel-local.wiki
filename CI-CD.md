@@ -1,1 +1,0 @@
-Sentinel currently uses a simple CI pipeline to automatically build, test, and containerize the Go API gateway on every push and PR on both the `develop` and `main` branches.
